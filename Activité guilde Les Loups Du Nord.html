@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Les Loups du Nord — Activités Guilde</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --gold:#c9a84c;
+  --gold-light:#f5d98a;
+  --gold-dark:#7a5e1a;
+
+  --bg:#0a0906;
+  --panel:#111008;
+  --panel-2:#18150d;
+
+  --border:#3a2e14;
+
+  --text:#ece0c2;
+  --text-dim:#9f8b63;
+
+  --red:#c0392b;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+
+  font-family:Georgia, serif;
+
+  min-height:100vh;
+}
+
+body::before{
+  content:'';
+
+  position:fixed;
+  inset:0;
+
+  background:
+  radial-gradient(circle at top,#2a1f0633,transparent 60%);
+
+  pointer-events:none;
+}
+
+header{
+  text-align:center;
+
+  padding:50px 20px 30px;
+
+  border-bottom:1px solid var(--border);
+}
+
+header h1{
+  font-family:'Cinzel Decorative',serif;
+
+  font-size:clamp(2rem,5vw,4rem);
+
+  color:var(--gold);
+
+  text-shadow:0 0 20px #c9a84c44;
+}
+
+header p{
+  margin-top:10px;
+
+  color:var(--text-dim);
+
+  font-style:italic;
+}
+
+main{
+  max-width:1400px;
+
+  margin:auto;
+
+  padding:30px 20px 80px;
+}
+
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  flex-wrap:wrap;
+
+  gap:10px;
+
+  margin-bottom:25px;
+}
+
+.top-bar h2{
+  font-family:'Cinzel',serif;
+
+  letter-spacing:.15em;
+
+  text-transform:uppercase;
+
+  color:var(--text-dim);
+
+  font-size:1rem;
+}
+
+.count{
+  background:var(--gold-dark);
+
+  color:var(--gold-light);
+
+  padding:3px 10px;
+
+  border-radius:20px;
+
+  margin-left:8px;
+}
+
+.btn{
+  background:linear-gradient(135deg,#2a1f08,#3b2b0f);
+
+  border:1px solid var(--gold-dark);
+
+  color:var(--gold);
+
+  padding:12px 22px;
+
+  cursor:pointer;
+
+  font-family:'Cinzel',serif;
+
+  transition:.2s;
+}
+
+.btn:hover{
+  border-color:var(--gold);
+
+  color:var(--gold-light);
+
+  box-shadow:0 0 20px #c9a84c44;
+}
+
+.grid{
+  display:grid;
+
+  grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+
+  gap:20px;
+}
+
+.card{
+  background:var(--panel);
+
+  border:1px solid var(--border);
+
+  overflow:hidden;
+
+  transition:.2s;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+
+  box-shadow:0 0 25px #000;
+}
+
+.card-top{
+  height:4px;
+}
+
+.card-header{
+  display:flex;
+
+  gap:12px;
+
+  align-items:flex-start;
+
+  padding:18px;
+
+  border-bottom:1px solid var(--border);
+}
+
+.icon{
+  font-size:1.5rem;
+}
+
+.card-title{
+  flex:1;
+}
+
+.card-type{
+  font-size:.65rem;
+
+  color:var(--text-dim);
+
+  text-transform:uppercase;
+
+  letter-spacing:.2em;
+
+  font-family:'Cinzel',serif;
+}
+
+.card-name{
+  margin-top:3px;
+
+  color:var(--gold-light);
+
+  font-family:'Cinzel',serif;
+
+  font-size:1.1rem;
+}
+
+.delete{
+  background:none;
+
+  border:none;
+
+  color:var(--text-dim);
+
+  cursor:pointer;
+
+  font-size:1rem;
+}
+
+.delete:hover{
+  color:var(--red);
+}
+
+.card-body{
+  padding:18px;
+}
+
+.section{
+  margin-bottom:15px;
+}
+
+.label{
+  color:var(--text-dim);
+
+  font-size:.65rem;
+
+  text-transform:uppercase;
+
+  font-family:'Cinzel',serif;
+
+  letter-spacing:.15em;
+
+  margin-bottom:8px;
+}
+
+.players{
+  display:flex;
+
+  flex-wrap:wrap;
+
+  gap:6px;
+}
+
+.player{
+  background:#ffffff08;
+
+  border:1px solid #ffffff12;
+
+  padding:4px 10px;
+
+  font-size:.75rem;
+}
+
+.empty{
+  opacity:.3;
+
+  border-style:dashed;
+}
+
+.date{
+  padding-top:12px;
+
+  border-top:1px solid #ffffff10;
+
+  color:var(--text-dim);
+
+  font-size:.8rem;
+}
+
+.notes{
+  margin-top:10px;
+
+  background:#ffffff05;
+
+  padding:10px;
+
+  border-left:2px solid var(--gold-dark);
+
+  color:var(--text-dim);
+
+  font-style:italic;
+}
+
+.modal-bg{
+  position:fixed;
+  inset:0;
+
+  background:#000000cc;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  opacity:0;
+  pointer-events:none;
+
+  transition:.2s;
+
+  z-index:100;
+}
+
+.modal-bg.open{
+  opacity:1;
+  pointer-events:all;
+}
+
+.modal{
+  width:100%;
+  max-width:600px;
+
+  background:var(--panel-2);
+
+  border:1px solid var(--border);
+
+  max-height:90vh;
+
+  overflow:auto;
+}
+
+.modal-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:20px;
+
+  border-bottom:1px solid var(--border);
+}
+
+.modal-title{
+  font-family:'Cinzel Decorative',serif;
+
+  color:var(--gold);
+}
+
+.close{
+  background:none;
+
+  border:1px solid var(--border);
+
+  color:var(--text-dim);
+
+  width:30px;
+  height:30px;
+
+  cursor:pointer;
+}
+
+.close:hover{
+  color:var(--red);
+  border-color:var(--red);
+}
+
+.modal-body{
+  padding:20px;
+}
+
+.group{
+  margin-bottom:15px;
+}
+
+.group label{
+  display:block;
+
+  margin-bottom:6px;
+
+  color:var(--text-dim);
+
+  font-family:'Cinzel',serif;
+
+  font-size:.7rem;
+
+  text-transform:uppercase;
+
+  letter-spacing:.15em;
+}
+
+.input,
+.select,
+.textarea{
+  width:100%;
+
+  background:#0d0b06;
+
+  border:1px solid var(--border);
+
+  color:var(--text);
+
+  padding:10px;
+}
+
+.row{
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:12px;
+}
+
+.players-grid{
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:8px;
+}
+
+.top5{
+  margin-top:50px;
+}
+
+.top-player{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:12px;
+
+  margin-bottom:10px;
+
+  background:#ffffff05;
+
+  border:1px solid #ffffff10;
+}
+
+.top-name{
+  flex:1;
+  margin-left:10px;
+}
+
+@media(max-width:700px){
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .players-grid,
+  .row{
+    grid-template-columns:1fr;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🐺 Les Loups du Nord</h1>
+  <p>Tableau des Activités de Guilde</p>
+</header>
+
+<main>
+
+<div class="top-bar">
+  <h2>
+    Activités
+    <span class="count" id="count">0</span>
+  </h2>
+
+  <button class="btn" onclick="openModal()">
+    ✦ Nouvelle Activité
+  </button>
+</div>
+
+<div class="grid" id="cards"></div>
+
+<div class="top5">
+
+  <div class="top-bar">
+    <h2>Top 5 Guilde</h2>
+  </div>
+
+  <div class="card">
+
+    <div class="card-top" style="background:linear-gradient(90deg,#c9a84c,#f5d98a)"></div>
+
+    <div class="card-header">
+      <div class="icon">🏆</div>
+
+      <div class="card-title">
+        <div class="card-type">Classement</div>
+        <div class="card-name">Membres les plus actifs</div>
+      </div>
+    </div>
+
+    <div class="card-body" id="topPlayers"></div>
+
+  </div>
+
+</div>
+
+</main>
+
+<div class="modal-bg" id="modalBg">
+
+<div class="modal">
+
+<div class="modal-header">
+
+<div class="modal-title">
+Créer une Activité
+</div>
+
+<button class="close" onclick="closeModal()">
+✕
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<div class="group">
+<label>Type</label>
+
+<select class="select" id="type">
+<option value="Donjon">🏰 Donjon</option>
+<option value="Drop">💎 Drop</option>
+<option value="XP">⭐ XP</option>
+<option value="Quête">⚔️ Quête</option>
+<option value="Mission Guilde">🛡️ Mission Guilde</option>
+<option value="Métier">🔨 Métier</option>
+</select>
+</div>
+
+<div class="group">
+<label>Nom de l'activité</label>
+<input class="input" id="name">
+</div>
+
+<div class="group">
+<label>Organisateur</label>
+<input class="input" id="orga">
+</div>
+
+<div class="group">
+<label>Participants (1 à 8)</label>
+
+<div class="players-grid" id="playersGrid"></div>
+
+</div>
+
+<div class="row">
+
+<div class="group">
+<label>Date</label>
+<input type="date" class="input" id="date">
+</div>
+
+<div class="group">
+<label>Heure</label>
+<input type="time" class="input" id="time">
+</div>
+
+</div>
+
+<div class="group">
+<label>Notes</label>
+<textarea class="textarea" id="notes"></textarea>
+</div>
+
+<button class="btn" style="width:100%" onclick="addActivity()">
+Ajouter l'activité
+</button>
+
+</div>
+</div>
+</div>
+
+<script>
+
+const COLORS = {
+  "Donjon":"#c0392b",
+  "Drop":"#3498db",
+  "XP":"#2ecc71",
+  "Quête":"#f39c12",
+  "Mission Guilde":"#9b59b6",
+  "Métier":"#e67e22"
+};
+
+const ICONS = {
+  "Donjon":"🏰",
+  "Drop":"💎",
+  "XP":"⭐",
+  "Quête":"⚔️",
+  "Mission Guilde":"🛡️",
+  "Métier":"🔨"
+};
+
+let activities =
+JSON.parse(localStorage.getItem('loups_nord_activities') || '[]');
+
+function buildPlayers(){
+
+  const grid =
+  document.getElementById('playersGrid');
+
+  grid.innerHTML='';
+
+  for(let i=1;i<=8;i++){
+
+    grid.innerHTML += `
+      <input
+      class="input"
+      id="p${i}"
+      placeholder="Joueur ${i}">
+    `;
+  }
+}
+
+buildPlayers();
+
+function openModal(){
+
+  document
+  .getElementById('modalBg')
+  .classList.add('open');
+
+}
+
+function closeModal(){
+
+  document
+  .getElementById('modalBg')
+  .classList.remove('open');
+
+}
+
+function addActivity(){
+
+  const name =
+  document.getElementById('name').value.trim();
+
+  const orga =
+  document.getElementById('orga').value.trim();
+
+  if(!name || !orga){
+    return;
+  }
+
+  const players=[];
+
+  for(let i=1;i<=8;i++){
+
+    const val =
+    document.getElementById('p'+i).value.trim();
+
+    if(val){
+      players.push(val);
+    }
+  }
+
+  const activity = {
+
+    id:Date.now(),
+
+    type:
+    document.getElementById('type').value,
+
+    name,
+
+    orga,
+
+    players,
+
+    date:
+    document.getElementById('date').value,
+
+    time:
+    document.getElementById('time').value,
+
+    notes:
+    document.getElementById('notes').value
+  };
+
+  activities.unshift(activity);
+
+  save();
+
+  closeModal();
+
+  document
+  .querySelectorAll('.input,.textarea')
+  .forEach(e=>e.value='');
+
+}
+
+function deleteActivity(id){
+
+  activities =
+  activities.filter(a=>a.id!==id);
+
+  save();
+}
+
+function save(){
+
+  localStorage.setItem(
+    'loups_nord_activities',
+    JSON.stringify(activities)
+  );
+
+  render();
+  renderTop();
+}
+
+function render(){
+
+  const cards =
+  document.getElementById('cards');
+
+  document
+  .getElementById('count')
+  .textContent = activities.length;
+
+  if(!activities.length){
+
+    cards.innerHTML = `
+    <div class="card">
+      <div class="card-body">
+        Aucune activité enregistrée.
+      </div>
+    </div>
+    `;
+
+    return;
+  }
+
+  cards.innerHTML = activities.map(a=>{
+
+    const players =
+    a.players.map(p=>
+      `<div class="player">${p}</div>`
+    ).join('');
+
+    const empty =
+    Array(8-a.players.length)
+    .fill(0)
+    .map(()=>`
+      <div class="player empty">
+      Libre
+      </div>
+    `).join('');
+
+    return `
+    <div class="card">
+
+      <div
+      class="card-top"
+      style="background:${COLORS[a.type]}">
+      </div>
+
+      <div class="card-header">
+
+        <div class="icon">
+          ${ICONS[a.type]}
+        </div>
+
+        <div class="card-title">
+
+          <div class="card-type">
+            ${a.type}
+          </div>
+
+          <div class="card-name">
+            ${a.name}
+          </div>
+
+        </div>
+
+        <button
+        class="delete"
+        onclick="deleteActivity(${a.id})">
+        ✕
+        </button>
+
+      </div>
+
+      <div class="card-body">
+
+        <div class="section">
+
+          <div class="label">
+          Organisateur
+          </div>
+
+          👑 ${a.orga}
+
+        </div>
+
+        <div class="section">
+
+          <div class="label">
+          Participants (${a.players.length}/8)
+          </div>
+
+          <div class="players">
+
+            ${players}
+            ${empty}
+
+          </div>
+
+        </div>
+
+        ${
+          a.notes
+          ?
+          `<div class="notes">${a.notes}</div>`
+          :
+          ''
+        }
+
+        <div class="date">
+          📅 ${a.date || '—'}
+          ${a.time ? ' — ⏰ '+a.time : ''}
+        </div>
+
+      </div>
+
+    </div>
+    `;
+
+  }).join('');
+
+}
+
+function renderTop(){
+
+  const stats={};
+
+  activities.forEach(a=>{
+
+    stats[a.orga] =
+    (stats[a.orga] || 0) + 1;
+
+    a.players.forEach(p=>{
+
+      stats[p] =
+      (stats[p] || 0) + 1;
+
+    });
+
+  });
+
+  const sorted =
+  Object.entries(stats)
+  .sort((a,b)=>b[1]-a[1])
+  .slice(0,5);
+
+  const medals =
+  ['🥇','🥈','🥉','🏅','🏅'];
+
+  document
+  .getElementById('topPlayers')
+  .innerHTML = sorted.map((p,i)=>`
+
+    <div class="top-player">
+
+      <div>
+        ${medals[i]}
+      </div>
+
+      <div class="top-name">
+        ${p[0]}
+      </div>
+
+      <div>
+        ${p[1]} activité(s)
+      </div>
+
+    </div>
+
+  `).join('');
+
+}
+
+render();
+renderTop();
+
+</script>
+
+</body>
+</html>
